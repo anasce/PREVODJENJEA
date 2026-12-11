@@ -3,6 +3,7 @@
 import re
 
 try:
+
     import sys
     import os
     IMA_OS = True
@@ -10,7 +11,7 @@ except ImportError:
     IMA_OS = False
 
 EXACT = {
-    'anae': 'anaeaa', 'razmenama': 'razmjenama', 'bezgrešan': 'bezgriješan',
+     'razmenama': 'razmjenama', 'bezgrešan': 'bezgriješan',
     'nesvestan': 'nesvjestan', 'verovatan': 'vjerovatan', 'zahtevima': 'zahtjevima',
     'izvestan': 'izvjestan', 'netrezan': 'netrijezan', 'neutešan': 'neutješan',
     'razmenom': 'razmjenom', 'svetlost': 'svjetlost', 'zasedama': 'zasjedama',
@@ -77,7 +78,7 @@ STEMS = {
     'pravoverc': 'pravovjern', 'presecanj': 'presijecanj', 'razrešenj': 'razrješenj',
     'snabdeven': 'snabdjeven', 'sprečavanj': 'sprječavanj', 'unapređenj': 'unaprjeđenj',
     'dodeljen': 'dodijeljen', 'doprinos': 'doprinos', 'dragocen': 'dragocjen',
-    'izvestan': 'izvjestan', 'opredeli': 'opredijeli', 'opredelj': 'opredjelj',
+     'opredeli': 'opredijeli', 'opredelj': 'opredjelj',
     'petomese': 'petomjese', 'pomeranj': 'pomjeranj', 'ponedelj': 'ponedjelj',
     'potkolen': 'potkoljen', 'potpreds': 'potpredsj', 'poverenj': 'povjerenj',
     'predvide': 'predvidje', 'pregreja': 'pregrija', 'preteran': 'pretjeran',
@@ -135,7 +136,7 @@ STEMS = {
     'presel': 'presel', 'prevar': 'prevar', 'preživ': 'preživj',
     'pridev': 'pridjev', 'primer': 'primjer', 'primet': 'primjet',
     'prispe': 'prispje', 'procen': 'procjen', 'promen': 'promjen',
-    'prosek': 'prosijek', 'prosle': 'proslije', 'proter': 'protjer',
+     'prosle': 'proslije', 'proter': 'protjer',
     'prover': 'provjer', 'rascep': 'rascjep', 'razmer': 'razmjer',
     'razume': 'razumije', 'redosl': 'redoslj', 'reklam': 'reklam',
     'rešenj': 'rješenj', 'revers': 'revers', 'saposl': 'zaposlj',
@@ -147,7 +148,7 @@ STEMS = {
     'štedet': 'štedjet', 'štedel': 'štedjel', 'ubeđen': 'ubijeđen',
     'unapre': 'unaprije', 'unešen': 'unešen', 'usmeni': 'usmeni',
     'uživel': 'uživjel', 'vaspit': 'vaspit', 'venčal': 'vjenčal',
-    'venčan': 'vjenčan', 'verbal': 'verbal', 'vernic': 'vjernic',
+    'venčan': 'vjenčan', 'verand': 'verand','verbal': 'verbal', 'vernic': 'vjernic',
     'verova': 'vjerova', 'volont': 'volont', 'vremen': 'vremen',
     'zabele': 'zabilje', 'zameni': 'zamijeni', 'zamenj': 'zamjenj',
     'zaplen': 'zaplijen', 'zapose': 'zaposje', 'zaposl': 'zapošlj',
@@ -214,7 +215,7 @@ STEMS = {
     'umetn': 'umjetn', 'usled': 'usljed', 'usmen': 'usmen',
     'usmer': 'usmjer', 'uspeh': 'uspjeh', 'uspev': 'uspijev',
     'uvežb': 'uvježb', 'uvide': 'uvidje', 'uvred': 'uvrijed',
-    'venac': 'vijenac', 'venča': 'vjenča', 'verid': 'vjerid',
+    'venac': 'vijenac', 'venča': 'vjenča','veran': 'vjeran', 'verid': 'vjerid',
     'veruj': 'vjeruj', 'vetar': 'vjetar', 'vesti': 'vijesti',
     'vežba': 'vježba', 'videl': 'vidjel', 'videt': 'vidjet',
     'videv': 'vidjev', 'vredn': 'vrijedn', 'vređa': 'vrijeđa',
@@ -230,12 +231,12 @@ STEMS = {
     'bled': 'blijed', 'bleđ': 'bljeđ', 'breg': 'brijeg',
     'cedi': 'cijedi', 'cena': 'cijena', 'ceni': 'cijeni',
     'cent': 'cent', 'cenu': 'cijenu', 'crev': 'crijev',
-     'cvećaa': 'cvijeć', 'deci': 'deci',
+      'deci': 'deci',
     'deco': 'djeco', 'deli': 'dijeli', 'dele': 'dijele',
     'deča': 'dječa', 'dečj': 'dječij', 'done': 'donije',
     'dozv': 'dozv', 'dvem': 'dvjem', 'gnev': 'gnjev',
     'greh': 'grijeh', 'hleb': 'hljeb', 'htel': 'htjel',
-    'isec': 'isijec', 'izbe': 'izbje', 'izel' : 'iźel','koren': 'korijen',
+    'isec': 'isijec', 'izbe': 'izbje', 'izel' : 'iźel',
     'leka': 'lijeka', 'leku': 'lijeku', 'lenj': 'lijen',
     'letv': 'letv', 'leva': 'lijeva', 'leve': 'lijeve',
     'levi': 'lijevi', 'levo': 'lijevo', 'levu': 'lijevu',
@@ -249,7 +250,7 @@ STEMS = {
     'over': 'ovjer', 'pesm': 'pjesm', 'pena': 'pjena',
     'peno': 'pjeno', 'peni': 'pjeni', 'pene': 'pjene',
     'penu': 'pjenu', 'peva': 'pjeva', 'peša': 'pješa',
-    'peši': 'pješi', 'retk': 'rijetk', 'reči': 'riječi',
+    'peši': 'pješi','prst': 'prst', 'retk': 'rijetk', 'reči': 'riječi',
     'rečn': 'rječn', 'reši': 'riješi', 'scen': 'scen',
     'sedn': 'śedn', 'seme': 'śeme', 'seti': 'sjeti',
     'slep': 'slijep', 'smeh': 'smijeh', 'smej': 'smij',
@@ -269,7 +270,7 @@ STEMS = {
 
 STEM_FRAZE = {
     'Savet za ljudska prava UN': 'Savjet za ljudska prava UN',
-    'Savet bezbednosti UN ': 'Savjet bezbjednosti UN',
+    'Savet bezbednosti UN': 'Savjet bezbjednosti UN',
     'Savet Evropsk unij': 'Savjet Evropske unije',
     'Bel kraljic': 'Bijel kraljic',
     'Savet Evrop': 'Savjet Evrop',
@@ -278,7 +279,6 @@ STEM_FRAZE = {
     'Mlečn put': 'Mlječn put',
     'Već Evrop': 'Vijeć Evrop',
     'Bel kuć': 'Bijel kuć',
-    'Savet Evrop': 'Savjet Evrop',
 'Savet za nacionaln bezbednost': 'Savjet za nacionaln bezbjednost',
 'Savet za odbranu i bezbednost': 'Savjet za odbranu i bezbjednost',
 'Savet za regionaln saradnj': 'Savjet za regionaln saradnj',
@@ -306,19 +306,19 @@ KONTEKST_MAPE = [
      'mape_grupa1': {},
      'mape_grupa2': {'svet': 'svijet', 'sveta': 'svijeta', 'svetu': 'svijetu', 'svetom': 'svijetom', 'svetovi': 'svjetovi', 'svetova': 'svjetova', 'svetovima': 'svjetovima'}},
     {'ekavski': {'selo', 'sela', 'selu', 'selom', 'selima'},
-     'kljucevi1': ('stolic', 'fotelj', 'klup', 'mestmmm', 'sto', 'sof', 'park', 'sati', 'mirn', 'prozor', 'pod', 'kuć', 'ispred', 'ptica', 'dete', 'dijete'),
+     'kljucevi1': ('stolic', 'fotelj', 'klup',  'sto', 'sof', 'park', 'sati', 'mirn', 'prozor', 'pod', 'kuć', 'ispred', 'ptica', 'dete', 'dijete'),
      'mape_grupa1': {'selo': 'sjelo', 'sela': 'sjela', 'selu': 'sjelu', 'selom': 'sjelom', 'selima': 'sjelima'},
      'mape_grupa2': {}},
-    {'ekavski': {'dela', 'delu', 'delo', 'delima', 'delom'},
+    {'ekavski': {'dela', 'delu', 'delo', 'delima', 'delom','delovima'},
      'kljucevi1': ('kuć', 'poslovn', 'prostor', 'imovin', 'zemljišt', 'plac', 'soba', 'sprat', 'zgrad', 'dvorišt', 'ispit', 'prijemn', 'završn', 'dipl', 'posl', 'centr', 'donj', 'ošte','optužnic', 'iskaz', 'spis', 'tužb', 'presud', 'zahtjev', 'zahtev', 'obrazloženj', 'izrek', 'dokaz'),
-     'mape_grupa1': {'dela': 'dijela', 'delu': 'dijelu', 'delovima': 'djelovima', 'delom': 'dijelom'},
+     'mape_grupa1': {'dela': 'dijela', 'delu': 'dijelu', 'delom': 'dijelom','delovima': 'djelovima'},
      'mape_grupa2': {'dela': 'djela', 'delu': 'djelu', 'delo': 'djelo', 'delima': 'djelima', 'delom': 'djelom'}},
     {'ekavski': {'veće', 'veća', 'veću', 'većim', 'većeg', 'većoj'},
      'kljucevi1': ('glomazn', 'gabarit', 'velik', 'poras', 'poveć', 'broj', 'dimenzij', 'tež', 'vis', 'šir', 'manj', 'dupl', 'obim'),
      'mape_grupa1': {},
      'mape_grupa2': {'veće': 'vijeće', 'veća': 'vijeća', 'veću': 'vijeću', 'većim': 'vijećima', 'većeg': 'vijeća', 'većoj': 'vijeću'}},
     {'ekavski': {'primene', 'primena', 'primeni', 'primenu', 'primenom', 'primenama'},
-     'kljucevi1': ('alat', 'oruđ', 'kupil', 'sprem', 'priprem', 'planir', 'kazn', 'mjer', 'mjere', 'sankcij','štet', 'kazn', 'iznos', 'vrijednost', 'vrednost', 'opasnost', 'odgovornost', 'količin'),
+     'kljucevi1': ('alat', 'oruđ', 'kupil', 'sprem', 'priprem', 'planir', 'kazn', 'mjer', 'mjere', 'sankcij','štet',  'iznos', 'vrijednost', 'vrednost', 'opasnost', 'odgovornost', 'količin'),
      'mape_grupa1': {'primene': 'primijene', 'primeni': 'primijeni'},
      'mape_grupa2': {'primene': 'primjene', 'primena': 'primjena', 'primeni': 'primjeni', 'primenu': 'primjenu', 'primenom': 'primjenom', 'primenama': 'primjenama'}},
     {'ekavski': {'reci', 'recima'},
@@ -354,7 +354,7 @@ KONTEKST_MAPE = [
      'mape_grupa1': {},
      'mape_grupa2': {'letu': 'ljetu', 'leti': 'ljeti'}},
     {'ekavski': {'zahteva'},
-     'kljucevi1': ('služb', 'zvanič', 'pism', 'opravd', 'neopravd', 'ponovlj', 'skromn', 'pretjer', 'nereal', 'podnij', 'predat', 'odobri', 'prihvat', 'odbi', 'odbac', 'uputi', 'povuć', 'razmotr', 'ispun', 'ugovolj', 'posebn', 'lice', 'rešav', 'rješav', 'izuzeć', 'posebnog', 'podnošenj', 'zaštit', 'dostav', 'podnosioc', 'broj', 'zakon'),
+     'kljucevi1': ('služb', 'zvanič', 'pism', 'opravd', 'neopravd', 'ponovlj', 'skromn', 'pretjer', 'nereal', 'podnij', 'predat', 'odobri', 'prihvat', 'odbi', 'odbac', 'uputi', 'povuć', 'razmotr', 'ispun', 'udovolj', 'posebn', 'lice', 'rešav', 'rješav', 'izuzeć', 'posebnog', 'podnošenj', 'zaštit', 'dostav', 'podnosioc', 'broj', 'zakon'),
      'mape_grupa1': {'zahteva': 'zahtjeva'},
      'mape_grupa2': {'zahteva': 'zahtijeva'}},
     {'ekavski': {'izmene', 'izmeni'},
@@ -424,12 +424,17 @@ KONTEKST_MAPE = [
      'kljucevi1': ('vrt','park','voćnja','grm','žbun','brijeg','breg','proplan','pejza','krajoli','tepih','pokriva','ćilim','maj','april','vijena','venac','aranžma','buket','ukras','detalj','livad','bašt','poljan','haljin','staz','alej','oaza','polj','drvo','proljeć','dvorišt','šarenil'),
      'mape_grupa1': {'Cvetan': 'Cvjetan'},
      'mape_grupa2': {'Cvetan': 'Cvetan'}}
+,
+    {'ekavski': {'Cvetić','Cvetića','Cvetiću','Cvetići','Cvetiće'},
+     'kljucevi1': ('miris','poljsk','šumsk','livad','uvel','suvi','trav','polj','proljeć','sunc','rosa','pčel','leptir','bubama','list','stablji','pupolj','latic','buket','vijena','saksij','granč','drvo','procvjet','procvet','cvjetat','cvetat','ubrat','zalit','nići','izrast','uvenut','opast','ukras','detalj'),
+     'mape_grupa1': {'Cvetić': 'Cvjetić','Cvetića': 'Cvjetića','Cvetiću': 'Cvjetiću','Cvetići': 'Cvjetići','Cvetiće': 'Cvjetiće'},
+     'mape_grupa2': {'Cvetić': 'Cvetić','Cvetića': 'Cvetića','Cvetiću': 'Cvetiću','Cvetići': 'Cvetići','Cvetiće': 'Cvetiće'}}
 ]
 
 # --- REGEX MAPE ZA ANVIL/SKULPT KOMPATIBILNOST ---
 SKINI_DZ_MAPA = {
-    'č': 'c', 'ć': 'c', 'š': 's', 'ž': 'z', 'đ': 'd',
-    'Č': 'C', 'Ć': 'C', 'Š': 'S', 'Ž': 'Z', 'Đ': 'D'
+    'č': 'c', 'ć': 'c', 'š': 's', 'ž': 'z', 'đ': 'dj',
+    'Č': 'C', 'Ć': 'C', 'Š': 'S', 'Ž': 'Z', 'Đ': 'DJ'
 }
 SKINI_DZ_REGEX = re.compile(r'[čćšžđČĆŠŽĐ]')
 
@@ -452,12 +457,35 @@ LAT_U_CIR_MAPA = {
     'J': 'Ј', 'j': 'ј', 'K': 'К', 'k': 'к', 'L': 'Л', 'l': 'л', 'M': 'М', 'm': 'м', 'N': 'Н', 'n': 'н',
     'O': 'О', 'o': 'о', 'P': 'П', 'p': 'п', 'R': 'Р', 'r': 'р', 'S': 'С', 's': 'с', 'T': 'Т', 't': 'т',
     'Ć': 'Ћ', 'ć': 'ћ', 'U': 'У', 'u': 'у', 'F': 'Ф', 'f': 'ф', 'H': 'Х', 'h': 'х', 'C': 'Ц', 'c': 'ц',
-    'Č': 'Ч', 'č': 'ч', 'Š': 'Ш', 'š': 'ш', 'Ś': 'С́', 'ś': 'с́', 'w': 'w'
+    'Č': 'Ч', 'č': 'ч', 'Š': 'Ш', 'š': 'ш', 'Ś': 'С́', 'ś': 'с́'
 }
 LAT_U_CIR_REGEX = re.compile('|'.join(re.escape(k) for k in LAT_U_CIR_MAPA))
 
 CIR_DETEKCIJA = re.compile(r'[Ѐ-ӿ]')
 DZ_DETEKCIJA = re.compile(r'[čćžšđČĆŽŠĐŚś]')
+
+CIR_SET = frozenset(CIR_U_LAT_MAPA.keys())
+DZ_SET = frozenset(SKINI_DZ_MAPA.keys()) | {'Ś', 'ś'}
+E_SLOVA_SET = frozenset('eEеЕ')
+FRAZE_OKIDACI = ('savet', 'bel', 'deda', 'snešk', 'snesk', 'mlečn', 'mlecn', 'već', 'vec', 'svetsk')
+
+def _ima_cir(s):
+    for c in s:
+        if c in CIR_SET:
+            return True
+    return False
+
+def _ima_dz(s):
+    for c in s:
+        if c in DZ_SET:
+            return True
+    return False
+
+def _ima_e(s):
+    for c in s:
+        if c in E_SLOVA_SET:
+            return True
+    return False
 
 def skini_kvacice(tekst):
     return SKINI_DZ_REGEX.sub(lambda m: SKINI_DZ_MAPA[m.group(0)], tekst)
@@ -467,6 +495,7 @@ def cirilica_u_latinicu(tekst):
 
 def latinica_u_cirilicu(tekst):
     return LAT_U_CIR_REGEX.sub(lambda m: LAT_U_CIR_MAPA[m.group(0)], tekst)
+
 
 # --- INDEKSIRANJE I PREKOMPAJLOVANJE ---
 BRZI_KONTEKST = {
@@ -502,8 +531,8 @@ IMENA_IZUZECI_REGEX = re.compile(
 DOZVOLJENI_VELIKO_REGEX = re.compile(r'^(?:nemci|nemcima|nemaca|belil|verova)')
 
 PREKOMPAJLOVANE_FRAZE = []
-sve_fraze = {**{k: v for k, v in EXACT.items() if " " in k}, **STEM_FRAZE}
-for fraza, zamjena in sorted(sve_fraze.items(), key=lambda x: len(x[0]), reverse=True):
+for fraza, zamjena in sorted(STEM_FRAZE.items(), key=lambda x: len(x[0]), reverse=True):
+
     regex_djelovi = []
     for d in fraza.split():
         cisto = skini_kvacice(d)
@@ -572,137 +601,187 @@ def _zamijeni_frazu_match(match, ekavski_words, ijekavski_words):
         return latinica_u_cirilicu(lat_zam)
     return lat_zam if ima_dz_izv else skini_kvacice(lat_zam)
 
-def zamijeni_rijeci(tekst):
+GRANICNICI_KONTEKSTA = {'.', ';', '!', '?', '\n'}
+
+
+def _primijeni_fraze(tekst):
+    t_low = tekst.lower()
+    if not any(ok in t_low for ok in FRAZE_OKIDACI):
+        return tekst
+    trenutna = tekst
+    for pattern, ek_words, ij_words in PREKOMPAJLOVANE_FRAZE:
+        trenutna = pattern.sub(
+            lambda m, ew=ek_words, iw=ij_words: _zamijeni_frazu_match(m, ew, iw),
+            trenutna
+        )
+    return trenutna
+
+
+
+def _provjeri_ime_obicni_tekst(rijec_lat, r_low, tokeni, indeks):
+    """Vraća (treba_preskociti, je_dvosmisleno_ime, preskoci_exact_i_stems)."""
+    if not rijec_lat[0].isupper():
+        return False, False, False
+
+    je_dozvoljeno = bool(DOZVOLJENI_VELIKO_REGEX.match(r_low))
+    if je_dozvoljeno or r_low.startswith("veruj") or not IMENA_IZUZECI_REGEX.match(r_low):
+        return False, False, False
+
+    if not _je_pocetak_recenice(tokeni, indeks):
+        return True, True, False
+    if r_low in BRZI_KONTEKST:
+        return False, True, True
+    return True, True, False
+
+
+def _izvuci_kontekst_prozor(tokeni, indeks):
+    """Vraća listu od najviše 4 riječi lijevo i 4 riječi desno unutar rečenice."""
+    prozor = []
+    num_tokeni = len(tokeni)
+
+    for j in range(indeks - 2, -1, -2):
+        if j + 1 < num_tokeni and any(c in GRANICNICI_KONTEKSTA for c in tokeni[j + 1]):
+            break
+        tok = tokeni[j]
+        if tok:
+            prozor.append((cirilica_u_latinicu(tok) if CIR_DETEKCIJA.search(tok) else tok).lower())
+            if len(prozor) == 4:
+                break
+
+    desno_count = 0
+    for j in range(indeks + 2, num_tokeni, 2):
+        if any(c in GRANICNICI_KONTEKSTA for c in tokeni[j - 1]):
+            break
+        tok = tokeni[j]
+        if tok:
+            prozor.append((cirilica_u_latinicu(tok) if CIR_DETEKCIJA.search(tok) else tok).lower())
+            desno_count += 1
+            if desno_count == 4:
+                break
+
+    return prozor
+
+
+def _rijesi_kontekstnu_rijec(rijec_lat, r_low, tokeni, indeks, formatiraj):
+    kljucevi1, grupa1, grupa2 = BRZI_KONTEKST[r_low]
+    prozor = _izvuci_kontekst_prozor(tokeni, indeks)
+    ima_kontekst_1 = any(w.startswith(k) for w in prozor for k in kljucevi1)
+    baza = grupa1 if ima_kontekst_1 else grupa2
+    return formatiraj(rijec_lat, baza.get(r_low, r_low))
+
+
+def _zamijeni_eo_zavrsetak(rijec_lat, formatiraj):
+    osnova = rijec_lat[:-2]
+    match_osnova = STEMS_REGEX.search(osnova.lower())
+    if match_osnova:
+        korijen = match_osnova.group(1)
+        idx = match_osnova.start()
+        osnova = (
+            osnova[:idx]
+            + formatiraj(osnova[idx:idx + len(korijen)], STEMS[korijen])
+            + osnova[idx + len(korijen):]
+        )
+    return osnova + formatiraj(rijec_lat[-2:], "io")
+
+
+def _zamijeni_po_korijenu(rijec_lat, r_low, formatiraj):
+    match_korijen = STEMS_REGEX.search(r_low)
+    if not match_korijen:
+        return rijec_lat
+
+    korijen = match_korijen.group(1)
+    idx = match_korijen.start()
+    prefiks = rijec_lat[:idx]
+    sufiks = rijec_lat[idx + len(korijen):]
+    zamjena = STEMS[korijen]
+
+    if korijen.endswith("e") and zamjena.endswith("e") and sufiks.lower().startswith("o"):
+        baza = zamjena[:-3] if zamjena.endswith("ije") else (zamjena[:-2] if zamjena.endswith("je") else zamjena)
+        sufiks = formatiraj(sufiks[:1], "io") + sufiks[1:]
+        return prefiks + formatiraj(rijec_lat[idx:idx + len(korijen)], baza) + sufiks
+
+    return prefiks + formatiraj(rijec_lat[idx:idx + len(korijen)], zamjena) + sufiks
+
+
+def _prevedi_lat_rijec(rijec_lat, r_low, tokeni, indeks, je_all_caps, preskoci_exact_i_stems):
+    """Vraća (prevedena_latinica, je_kontekstna)."""
+    def formatiraj(izv, cilj):
+        return cilj.upper() if je_all_caps else _sacuvaj_velika_slova(izv, cilj)
+
+    if not preskoci_exact_i_stems and r_low in EXACT:
+        return formatiraj(rijec_lat, EXACT[r_low]), False
+    if not preskoci_exact_i_stems and r_low in STEMS:
+        return formatiraj(rijec_lat, STEMS[r_low]), False
+    if r_low in BRZI_KONTEKST:
+        return _rijesi_kontekstnu_rijec(rijec_lat, r_low, tokeni, indeks, formatiraj), True
+    if r_low.endswith("eo") and len(r_low) > 3 and r_low not in EO_IZUZECI:
+        return _zamijeni_eo_zavrsetak(rijec_lat, formatiraj), False
+    return _zamijeni_po_korijenu(rijec_lat, r_low, formatiraj), False
+
+
+def zamijeni_rijeci(tekst, poznata_imena=None):
     if not tekst:
         return tekst
 
-    trenutna = tekst
-    for pattern, ek_words, ij_words in PREKOMPAJLOVANE_FRAZE:
-        trenutna = pattern.sub(lambda m, ew=ek_words, iw=ij_words: _zamijeni_frazu_match(m, ew, iw), trenutna)
-
-    tokeni = RIJECI_REGEX.split(trenutna)
-    GRANICNICI_KONTEKSTA = {'.', ';', '!', '?', '\n'}
-    nova_linija_djelovi = []
-    num_tokeni = len(tokeni)
+    je_all_caps = poznata_imena is not None
+    tokeni = RIJECI_REGEX.split(_primijeni_fraze(tekst))
+    rezultat = []
 
     for i, dio in enumerate(tokeni):
         if not dio:
             continue
-
         if i % 2 == 0:
-            nova_linija_djelovi.append(dio)
+            rezultat.append(dio)
+            continue
+        if not je_all_caps and dio in RIJEC_KES:
+            rezultat.append(RIJEC_KES[dio])
+            continue
+        if not _ima_e(dio):
+            rezultat.append(dio)
             continue
 
-        # 1. Brza provjera keša (sadrži samo bezkontekstne riječi)
-        if dio in RIJEC_KES:
-            nova_linija_djelovi.append(RIJEC_KES[dio])
-            continue
+        je_cirilica = _ima_cir(dio)
+        ima_dz = _ima_dz(dio)
 
-        je_cirilica = bool(CIR_DETEKCIJA.search(dio))
-        ima_dz = bool(DZ_DETEKCIJA.search(dio))
         rijec_lat = cirilica_u_latinicu(dio) if je_cirilica else dio
         r_low = rijec_lat.lower()
 
         if "e" not in r_low:
-            if len(RIJEC_KES) < MAX_KES_VELICINA:
+            if not je_all_caps and len(RIJEC_KES) < MAX_KES_VELICINA:
                 RIJEC_KES[dio] = dio
-            nova_linija_djelovi.append(dio)
+            rezultat.append(dio)
             continue
 
-        je_pocetno_veliko = rijec_lat[0].isupper()
         je_dvosmisleno_ime = False
         preskoci_exact_i_stems = False
 
-        if je_pocetno_veliko:
-            je_dozvoljeno_veliko = bool(DOZVOLJENI_VELIKO_REGEX.match(r_low))
-            if not je_dozvoljeno_veliko and not r_low.startswith("veruj") and IMENA_IZUZECI_REGEX.match(r_low):
-                je_dvosmisleno_ime = True
-                if not _je_pocetak_recenice(tokeni, i):
-                    nova_linija_djelovi.append(dio)
-                    continue
-                elif r_low in BRZI_KONTEKST:
-                    preskoci_exact_i_stems = True
-                else:
-                    # Vlastito ime na početku rečenice (npr. Snežana) koje nema kontekstualnu mapu ostaje nepromijenjeno
-                    nova_linija_djelovi.append(dio)
-                    continue
-
-
-        je_kontekstna = False
-
-        if not preskoci_exact_i_stems and r_low in EXACT:
-            tekst_ijekavski = _sacuvaj_velika_slova(rijec_lat, EXACT[r_low])
-        elif not preskoci_exact_i_stems and r_low in STEMS:
-            tekst_ijekavski = _sacuvaj_velika_slova(rijec_lat, STEMS[r_low])
-        elif r_low in BRZI_KONTEKST:
-            je_kontekstna = True
-            kljucevi1, grupa1, grupa2 = BRZI_KONTEKST[r_low]
-            prozor = []
-            
-            for j in range(i - 2, -1, -2):
-                if j + 1 < num_tokeni and any(c in GRANICNICI_KONTEKSTA for c in tokeni[j + 1]):
-                    break
-                tok = tokeni[j]
-                if tok:
-                    prozor.append((cirilica_u_latinicu(tok) if CIR_DETEKCIJA.search(tok) else tok).lower())
-                    if len(prozor) == 4:
-                        break
-
-            desno_count = 0
-            for j in range(i + 2, num_tokeni, 2):
-                if any(c in GRANICNICI_KONTEKSTA for c in tokeni[j - 1]):
-                    break
-                tok = tokeni[j]
-                if tok:
-                    prozor.append((cirilica_u_latinicu(tok) if CIR_DETEKCIJA.search(tok) else tok).lower())
-                    desno_count += 1
-                    if desno_count == 4:
-                        break
-
-            ima_kontekst_1 = any(w.startswith(k) for w in prozor for k in kljucevi1)
-            baza = grupa1 if ima_kontekst_1 else grupa2
-            tekst_ijekavski = _sacuvaj_velika_slova(rijec_lat, baza.get(r_low, r_low))
-
+        if je_all_caps:
+            if _je_ime_ili_prezime_u_caps(r_low, poznata_imena):
+                rezultat.append(dio)
+                continue
         else:
-            if r_low.endswith("eo") and len(r_low) > 3 and r_low not in EO_IZUZECI:
-                osnova = rijec_lat[:-2]
-                match_osnova = STEMS_REGEX.search(osnova.lower())
-                if match_osnova:
-                    korijen = match_osnova.group(1)
-                    idx = match_osnova.start()
-                    osnova = (
-                        osnova[:idx]
-                        + _sacuvaj_velika_slova(osnova[idx:idx + len(korijen)], STEMS[korijen])
-                        + osnova[idx + len(korijen):]
-                    )
-                tekst_ijekavski = osnova + _sacuvaj_velika_slova(rijec_lat[-2:], "io")
-            else:
-                match_korijen = STEMS_REGEX.search(r_low)
-                if match_korijen:
-                    korijen = match_korijen.group(1)
-                    idx = match_korijen.start()
-                    prefiks = rijec_lat[:idx]
-                    sufiks = rijec_lat[idx + len(korijen):]
-                    zamjena = STEMS[korijen]
+            preskoci, je_dvosmisleno_ime, preskoci_exact_i_stems = _provjeri_ime_obicni_tekst(
+                rijec_lat, r_low, tokeni, i
+            )
+            if preskoci:
+                rezultat.append(dio)
+                continue
 
-                    if korijen.endswith("e") and zamjena.endswith("e") and sufiks.lower().startswith("o"):
-                        baza = zamjena[:-3] if zamjena.endswith("ije") else (zamjena[:-2] if zamjena.endswith("je") else zamjena)
-                        sufiks = _sacuvaj_velika_slova(sufiks[:1], "io") + sufiks[1:]
-                        tekst_ijekavski = prefiks + _sacuvaj_velika_slova(rijec_lat[idx:idx + len(korijen)], baza) + sufiks
-                    else:
-                        tekst_ijekavski = prefiks + _sacuvaj_velika_slova(rijec_lat[idx:idx + len(korijen)], zamjena) + sufiks
-                else:
-                    tekst_ijekavski = rijec_lat
+        tekst_ijekavski, je_kontekstna = _prevedi_lat_rijec(
+            rijec_lat, r_low, tokeni, i, je_all_caps, preskoci_exact_i_stems
+        )
 
-        izlaz = latinica_u_cirilicu(tekst_ijekavski) if je_cirilica else (tekst_ijekavski if ima_dz else skini_kvacice(tekst_ijekavski))
+        if je_cirilica:
+            izlaz = latinica_u_cirilicu(tekst_ijekavski)
+        else:
+            izlaz = tekst_ijekavski if ima_dz else skini_kvacice(tekst_ijekavski)
 
-        # Upis u keš samo ako riječ ne zavisi od konteksta ni od pozicije u rečenici
-        if not je_kontekstna and not je_dvosmisleno_ime and len(RIJEC_KES) < MAX_KES_VELICINA:
+        if not je_all_caps and not je_kontekstna and not je_dvosmisleno_ime and len(RIJEC_KES) < MAX_KES_VELICINA:
             RIJEC_KES[dio] = izlaz
 
-        nova_linija_djelovi.append(izlaz)
+        rezultat.append(izlaz)
 
-    return "".join(nova_linija_djelovi)
+    return "".join(rezultat)
 
 # --- OBRADA TEKSTA PISANOG VELIKIM SLOVIMA (NASLOVI I ALL CAPS PASUSI) ---
 
@@ -711,12 +790,9 @@ PREZIMENA_SUFIKSI_REGEX = re.compile(
 )
 
 NIJE_PREZIME_IZUZECI = {
-    'mladić', 'dečak', 'devojčić', 'vrapčić', 'zečić', 'petlić', 'cvetić',
-    'listić', 'prstić', 'ključić', 'brodić', 'gradić', 'srećković',
-    'dečji', 'ženski', 'muški', 'svetski', 'gradski', 'seoski', 'ljudski',
-    'nebeski', 'pesnički', 'rečni', 'večni', 'srećni', 'mlečni',
-    'njegov', 'njen', 'dedov', 'očev', 'bratov', 'carev', 'kraljev',
-    'knežev', 'sneg', 'led', 'vetar', 'cvet', 'svet', 'vek', 'lek', 'red', 'med'
+     'dečak', 'devojčić',  'petlić', 
+        'dečji',  'svetski',  'pesnički',  'mlečni',
+     'dedov',  'sneg', 'led', 'vetar', 'cvet', 'svet', 'vek', 'lek'
 }
 
 def _je_all_caps_blok(blok):
@@ -753,113 +829,22 @@ def _je_ime_ili_prezime_u_caps(r_low, poznata_imena):
         return True
     return False
 
-def obradi_all_caps_tekst(tekst, poznata_imena):
-    """Ijekavizuje tekst pisan svim velikim slovima, čuvajući vlastita imena i prezimena."""
-    if not tekst:
-        return tekst
-
-    trenutna = tekst
-    for pattern, ek_words, ij_words in PREKOMPAJLOVANE_FRAZE:
-        trenutna = pattern.sub(lambda m, ew=ek_words, iw=ij_words: _zamijeni_frazu_match(m, ew, iw), trenutna)
-
-    tokeni = RIJECI_REGEX.split(trenutna)
-    GRANICNICI_KONTEKSTA = {'.', ';', '!', '?', '\n'}
-    rezultat = []
-    num_tokeni = len(tokeni)
-
-    for i, dio in enumerate(tokeni):
-        if not dio:
-            continue
-        if i % 2 == 0:
-            rezultat.append(dio)
-            continue
-
-        je_cirilica = bool(CIR_DETEKCIJA.search(dio))
-        ima_dz = bool(DZ_DETEKCIJA.search(dio))
-        rijec_lat = cirilica_u_latinicu(dio) if je_cirilica else dio
-        r_low = rijec_lat.lower()
-
-        if "e" not in r_low:
-            rezultat.append(dio)
-            continue
-
-        # Provjera da li je vlastito ime ili prezime
-        if _je_ime_ili_prezime_u_caps(r_low, poznata_imena):
-            rezultat.append(dio)
-            continue
-
-        if r_low in EXACT:
-            tekst_ij = EXACT[r_low].upper()
-        elif r_low in STEMS:
-            tekst_ij = STEMS[r_low].upper()
-        elif r_low in BRZI_KONTEKST:
-            kljucevi1, grupa1, grupa2 = BRZI_KONTEKST[r_low]
-            prozor = []
-            for j in range(i - 2, -1, -2):
-                if j + 1 < num_tokeni and any(c in GRANICNICI_KONTEKSTA for c in tokeni[j + 1]):
-                    break
-                tok = tokeni[j]
-                if tok:
-                    prozor.append((cirilica_u_latinicu(tok) if CIR_DETEKCIJA.search(tok) else tok).lower())
-                    if len(prozor) == 4:
-                        break
-            desno_count = 0
-            for j in range(i + 2, num_tokeni, 2):
-                if any(c in GRANICNICI_KONTEKSTA for c in tokeni[j - 1]):
-                    break
-                tok = tokeni[j]
-                if tok:
-                    prozor.append((cirilica_u_latinicu(tok) if CIR_DETEKCIJA.search(tok) else tok).lower())
-                    desno_count += 1
-                    if desno_count == 4:
-                        break
-            ima_kontekst_1 = any(w.startswith(k) for w in prozor for k in kljucevi1)
-            baza = grupa1 if ima_kontekst_1 else grupa2
-            tekst_ij = baza.get(r_low, r_low).upper()
-        else:
-            if r_low.endswith("eo") and len(r_low) > 3 and r_low not in EO_IZUZECI:
-                osnova = rijec_lat[:-2]
-                match_osnova = STEMS_REGEX.search(osnova.lower())
-                if match_osnova:
-                    korijen = match_osnova.group(1)
-                    idx = match_osnova.start()
-                    osnova = osnova[:idx] + STEMS[korijen].upper() + osnova[idx + len(korijen):]
-                tekst_ij = (osnova + "IO").upper()
-            else:
-                match_korijen = STEMS_REGEX.search(r_low)
-                if match_korijen:
-                    korijen = match_korijen.group(1)
-                    idx = match_korijen.start()
-                    prefiks = rijec_lat[:idx]
-                    sufiks = rijec_lat[idx + len(korijen):]
-                    zamjena = STEMS[korijen]
-                    if korijen.endswith("e") and zamjena.endswith("e") and sufiks.lower().startswith("o"):
-                        baza = zamjena[:-3] if zamjena.endswith("ije") else (zamjena[:-2] if zamjena.endswith("je") else zamjena)
-                        tekst_ij = (prefiks + baza + "IO" + sufiks[1:]).upper()
-                    else:
-                        tekst_ij = (prefiks + zamjena + sufiks).upper()
-                else:
-                    tekst_ij = rijec_lat
-
-        izlaz = latinica_u_cirilicu(tekst_ij) if je_cirilica else (tekst_ij if ima_dz else skini_kvacice(tekst_ij))
-        rezultat.append(izlaz)
-
-    return "".join(rezultat)
-
 def prevedi_cijeli_tekst(tekst):
     """Glavna funkcija: odvaja ALL CAPS blokove od običnog teksta i prevodi oboje."""
     if not tekst:
         return tekst
 
     pasusi = re.split(r'(\n\s*\n)', tekst)
-    poznata_imena = _izvuci_imena_i_prezimena(pasusi)
+    ima_caps_blok = any(_je_all_caps_blok(p) for p in pasusi)
+    poznata_imena = _izvuci_imena_i_prezimena(pasusi) if ima_caps_blok else set()
+
 
     rezultat = []
     for p in pasusi:
         if not p.strip():
             rezultat.append(p)
         elif _je_all_caps_blok(p):
-            rezultat.append(obradi_all_caps_tekst(p, poznata_imena))
+            rezultat.append(zamijeni_rijeci(p, poznata_imena=poznata_imena))
         else:
             rezultat.append(zamijeni_rijeci(p))
 
