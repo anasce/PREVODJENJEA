@@ -1168,9 +1168,10 @@ def ijekavizuj_tekst(tekst):
     try:
         rezultat = prevedi_cijeli_tekst(tekst)
         dt = round(time.time() - t0, 2)
-        return rezultat + "\n" + str(dt) + "s"
+        return rezultat, dt
     except Exception as e:
-        return "[GRESKA: " + str(e) + "]\n" + tekst
+        return "[GRESKA: " + str(e) + "]\n" + tekst, None
+
 
 
 
