@@ -63,6 +63,8 @@ class Form1(Form1Template):
     self.clear_btn.set_event_handler("click", self.obrisi_tekst)
 
     self.brojac_label = Label(text="", foreground="#666666", visible=False)
+    self.vrijeme_prevoda = None
+
 
     self.akcije_panel.add_component(self.copy_btn)
     self.akcije_panel.add_component(self.download_btn)
@@ -100,6 +102,8 @@ class Form1(Form1Template):
     self.upload_loader.open_file_selector()
 
   def ucitaj_txt(self, file, **event_args):
+    self.vrijeme_prevoda = None
+
     if not file:
       return
     try:
@@ -124,8 +128,10 @@ class Form1(Form1Template):
     br_karaktera = len(tekst)
     br_slova = sum(1 for c in tekst if c.isalpha())
     br_rijeci = len(tekst.split()) if tekst.strip() else 0
-    self.brojac_label.text = f"{br_karaktera} karaktera | {br_slova} slova | {br_rijeci} riječi"
+    vrijeme_str = f" | {self.vrijeme_prevoda}s" if self.vrijeme_prevoda is not None else ""
+    self.brojac_label.text = f"{br_karaktera} karaktera | {br_slova} slova | {br_rijeci} riječi{vrijeme_str}"
     self.brojac_label.visible = True
+
 
   def izbroj_na_klik(self, **event_args):
     self.azuriraj_brojac(self.text_area_2.text or "")
@@ -138,6 +144,8 @@ class Form1(Form1Template):
     Notification("Prevedeni tekst je kopiran!", timeout=2).show()
 
   def obrisi_tekst(self, **event_args):
+    self.vrijeme_prevoda = None
+
     self.text_area_1.text = ""
     self.text_area_2.text = ""
     self.download_btn.enabled = False
@@ -154,10 +162,14 @@ class Form1(Form1Template):
     self.download_btn.enabled = False
     self.brojac_label.text = ""
     self.brojac_label.visible = False
-    result = Prevodilac.ijekavizuj_tekst(self.text_area_1.text)
+    self.vrijeme_prevoda = None
+
+    result, dt = Prevodilac.ijekavizuj_tekst(self.text_area_1.text)
+    self.vrijeme_prevoda = dt
     self.text_area_2.text = result
     self.download_btn.enabled = bool(result.strip())
     self.button_1.enabled = True
+
 
 anvil.js.window.eval("""
 (function() {
