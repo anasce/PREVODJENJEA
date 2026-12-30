@@ -2,18 +2,22 @@ import random
 from ._anvil_designer import Form1Template
 from anvil import *
 import anvil.server
+import anvil.media
+import anvil.js
 from .. import Prevodilac
-
 
 class Form1(Form1Template):
   def __init__(self, **properties):
     super().__init__(**properties)
-    # self.server_je_budan = False
 
     self.column_panel_1.role = None
     self.column_panel_1.visible = True
 
-    self.akcije_panel = FlowPanel(align="left")
+    # Isključuje beskonačno širenje polja da bi se pojavio skrolbar
+    self.text_area_1.auto_expand = False
+    self.text_area_2.auto_expand = False
+
+    self.akcije_panel = FlowPanel(align="left", spacing="small")
 
     self.copy_btn = Button(
       text="",
@@ -23,6 +27,34 @@ class Form1(Form1Template):
     )
     self.copy_btn.set_event_handler("click", self.kopiraj_tekst)
 
+    self.download_btn = Button(
+      text="",
+      icon="fa:download",
+      tooltip="Preuzmi prevedeni .txt fajl",
+      enabled=False
+    )
+    self.download_btn.set_event_handler("click", self.preuzmi_txt)
+
+    self.upload_btn = Button(
+      text="",
+      icon="fa:upload",
+      tooltip="Učitaj .txt fajl"
+    )
+    self.upload_btn.set_event_handler("click", self.otvori_upload)
+
+    self.upload_loader = FileLoader(
+      file_types=".txt",
+      visible=False
+    )
+    self.upload_loader.set_event_handler("change", self.ucitaj_txt)
+
+    self.broji_btn = Button(
+      text="",
+      icon="fa:bar-chart",
+      tooltip="Prikaži statistiku teksta (karakteri, slova, riječi)"
+    )
+    self.broji_btn.set_event_handler("click", self.izbroj_na_klik)
+
     self.clear_btn = Button(
       text="",
       icon="fa:trash",
@@ -30,11 +62,16 @@ class Form1(Form1Template):
     )
     self.clear_btn.set_event_handler("click", self.obrisi_tekst)
 
-    self.brojac_label = Label(text="0 karaktera | 0 riječi", foreground="#666666")
+    self.brojac_label = Label(text="", foreground="#666666", visible=False)
 
     self.akcije_panel.add_component(self.copy_btn)
+    self.akcije_panel.add_component(self.download_btn)
+    self.akcije_panel.add_component(self.upload_btn)
+    self.akcije_panel.add_component(self.broji_btn)
     self.akcije_panel.add_component(self.clear_btn)
     self.akcije_panel.add_component(self.brojac_label)
+    self.akcije_panel.add_component(self.upload_loader)
+
     self.column_panel_1.add_component(self.akcije_panel)
 
     self.donji_razmak = Spacer(height=55)
@@ -42,7 +79,7 @@ class Form1(Form1Template):
 
     self.flow_desno = FlowPanel(align="right")
 
-    izabrana_ikona = random.choice(["fa:coffee", "fa:beer", "fa:glass", "fa:ik"])
+    izabrana_ikona = random.choice(["fa:coffee", "fa:beer", "fa:glass", "fa:heart"])
 
     self.coffee_btn = Button(
       text="Podrži nas ",
@@ -57,30 +94,56 @@ class Form1(Form1Template):
     self.column_panel_1.add_component(self.flow_desno)
 
   def otvori_buymeacoffee(self, **event_args):
-    import anvil.js
-    anvil.js.window.open("https://www.patreon.com/c/E2IPREVODILAC/shop", "_blank")
+    anvil.js.window.open("https://patreon.com", "_blank")
+
+  def otvori_upload(self, **event_args):
+    self.upload_loader.open_file_selector()
+
+  def ucitaj_txt(self, file, **event_args):
+    if not file:
+      return
+    try:
+      sadrzaj = file.get_bytes().decode("utf-8")
+    except Exception:
+      sadrzaj = file.get_bytes().decode("windows-1250", errors="replace")
+    self.text_area_1.text = sadrzaj
+    self.text_area_2.text = ""
+    self.download_btn.enabled = False
+    self.brojac_label.text = ""
+    self.brojac_label.visible = False
+    Notification(f"Učitan fajl: {file.name}", timeout=2).show()
+
+  def preuzmi_txt(self, **event_args):
+    tekst = self.text_area_2.text or ""
+    if not tekst.strip():
+      return
+    fajl = anvil.BlobMedia("text/plain; charset=utf-8", tekst.encode("utf-8"), name="prevedeno_ijekavica.txt")
+    anvil.media.download(fajl)
 
   def azuriraj_brojac(self, tekst):
     br_karaktera = len(tekst)
+    br_slova = sum(1 for c in tekst if c.isalpha())
     br_rijeci = len(tekst.split()) if tekst.strip() else 0
-    self.brojac_label.text = f"{br_karaktera} karaktera | {br_rijeci} riječi"
+    self.brojac_label.text = f"{br_karaktera} karaktera | {br_slova} slova | {br_rijeci} riječi"
+    self.brojac_label.visible = True
+
+  def izbroj_na_klik(self, **event_args):
+    self.azuriraj_brojac(self.text_area_2.text or "")
 
   def kopiraj_tekst(self, **event_args):
     tekst = self.text_area_2.text or ""
     if not tekst.strip():
       return
-    import anvil.js
     anvil.js.window.navigator.clipboard.writeText(tekst)
     Notification("Prevedeni tekst je kopiran!", timeout=2).show()
 
   def obrisi_tekst(self, **event_args):
     self.text_area_1.text = ""
     self.text_area_2.text = ""
-    self.azuriraj_brojac("")
-
-  @handle("text_area_1", "change")
-  def text_area_1_change(self, **event_args):
-    self.azuriraj_brojac(self.text_area_1.text or "")
+    self.download_btn.enabled = False
+    self.brojac_label.text = ""
+    self.brojac_label.visible = False
+    self.upload_loader.clear()
 
   @handle("button_1", "click")
   def button_1_click(self, **event_args):
@@ -88,13 +151,13 @@ class Form1(Form1Template):
       return
 
     self.button_1.enabled = False
+    self.download_btn.enabled = False
+    self.brojac_label.text = ""
+    self.brojac_label.visible = False
     result = Prevodilac.ijekavizuj_tekst(self.text_area_1.text)
     self.text_area_2.text = result
-    self.azuriraj_brojac(result)
+    self.download_btn.enabled = bool(result.strip())
     self.button_1.enabled = True
-
-
-import anvil.js
 
 anvil.js.window.eval("""
 (function() {
@@ -102,6 +165,10 @@ anvil.js.window.eval("""
 
   const style = document.createElement('style');
   style.textContent = `
+    textarea.anvil-component {
+      overflow-y: auto !important;
+      max-height: 260px;
+    }
     #praznicni-prostor {
       position: fixed;
       top: 0;
